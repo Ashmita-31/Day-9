@@ -1,24 +1,16 @@
 ### LeetCode 20 - Valid Parantheses
-
-
+        
 class Solution:
     def isValid(self, s: str) -> bool:
         stack = []
-
-        pairs = {
-            ')': '(',
-            '}': '{',
-            ']': '['
-        }
+        pairs = {')': '(', '}': '{', ']': '['}
 
         for ch in s:
-            if ch in pairs.values():
+            if ch in '({[':
                 stack.append(ch)
-
             else:
                 if not stack or stack.pop() != pairs[ch]:
                     return False
 
         return len(stack) == 0
-
         
